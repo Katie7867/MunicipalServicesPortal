@@ -1,0 +1,20 @@
+﻿@{
+    string oks = TempData["Ok"] as string ?? "";
+    string errs = TempData["Err"] as string ?? "";
+    var okList = string.IsNullOrWhiteSpace(oks) ? Array.Empty<string>() : oks.Split('|', StringSplitOptions.RemoveEmptyEntries);
+    var errList = string.IsNullOrWhiteSpace(errs) ? Array.Empty<string>() : errs.Split('|', StringSplitOptions.RemoveEmptyEntries);
+}
+<div id="toast-stack" class="position-fixed bottom-0 end-0 p-3" style="z-index:1080">
+    @foreach (var m in okList)
+    {
+        <div class="toast align-items-center text-bg-success border-0 mb-2" role="alert" data-bs-delay="3800">
+            <div class="d-flex"><div class="toast-body">@m</div><button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button></div>
+        </div>
+    }
+    @foreach (var m in errList)
+    {
+        <div class="toast align-items-center text-bg-danger border-0 mb-2" role="alert" data-bs-delay="6000">
+            <div class="d-flex"><div class="toast-body">@m</div><button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button></div>
+        </div>
+    }
+</div>

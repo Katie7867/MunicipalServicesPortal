@@ -1,0 +1,155 @@
+html {
+  font-size: 14px;
+}
+
+@media (min-width: 768px) {
+  html {
+    font-size: 16px;
+  }
+}
+
+.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
+  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+}
+
+html {
+  position: relative;
+  min-height: 100%;
+}
+
+body {
+  margin-bottom: 60px;
+}
+
+.form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {
+  color: var(--bs-secondary-color);
+  text-align: end;
+}
+
+.form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
+  text-align: start;
+}
+
+body {
+    background: #F5F5F5;
+}
+
+.navbar-brand strong {
+    letter-spacing: .3px;
+}
+
+.card {
+    border-radius: .8rem;
+}
+
+.btn {
+    border-radius: .6rem;
+}
+
+.list-group-item.active {
+    background: #00A8A8;
+    border-color: #00A8A8;
+}
+
+/* Palette */
+:root {
+    --primary: #2F3C7E; /* dark slate blue */
+    --accent: #00A8A8; /* teal */
+    --bg: #F5F5F5;
+}
+
+body {
+    background: var(--bg);
+}
+
+/* Card hover lift */
+.card {
+    border-radius: .9rem;
+    transition: transform .25s ease, box-shadow .25s ease;
+}
+
+    .card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 10px 24px rgba(0,0,0,.12);
+    }
+
+/* Animated page fade-in */
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(6px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.container > * {
+    animation: fadeUp .45s ease both;
+}
+
+/* Button micro-interaction */
+.btn {
+    border-radius: .65rem;
+    transition: transform .12s ease;
+}
+
+    .btn:active {
+        transform: scale(.98);
+    }
+
+/* Progress shimmer for Create page */
+.progress .progress-bar {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(90deg,var(--accent) 0%, #19caca 50%, var(--accent) 100%);
+    background-size: 200% 100%;
+    animation: barShift 1.6s linear infinite;
+}
+
+@keyframes barShift {
+    0% {
+        background-position: 0 0;
+    }
+
+    100% {
+        background-position: -200% 0;
+    }
+}
+
+/* Status list highlight */
+.list-group-item.active {
+    background: var(--accent);
+    border-color: var(--accent);
+}
+
+.animate-in {
+    animation: fadeUp .5s ease both;
+}
+
+    .animate-in:nth-child(2) {
+        animation-delay: .05s;
+    }
+
+    .animate-in:nth-child(3) {
+        animation-delay: .1s;
+    }
+
+    .animate-in:nth-child(4) {
+        animation-delay: .15s;
+    }
+#loadingOverlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(255,255,255,.7);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 2000;
+}
+
+    #loadingOverlay.show {
+        display: flex;
+    }

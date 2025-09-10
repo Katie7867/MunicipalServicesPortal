@@ -1,0 +1,56 @@
+﻿@{
+    Layout = "_Layout";
+}
+<div class="row g-4 mt-2">
+    <div class="col-md-6">
+        <div class="card h-100 shadow-sm border-0">
+            <div class="card-body">
+                <h5 class="card-title">🛠 Report an Issue</h5>
+                <p class="card-text text-muted">Log water, electricity, road or safety problems in under 2 minutes.</p>
+                <a asp-controller="Issues" asp-action="Create" class="btn btn-primary">Start</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6">
+        <div class="card h-100 shadow-sm border-0">
+            <div class="card-body">
+                <h5 class="card-title">📊 View Reports</h5>
+                <p class="card-text text-muted">See your submissions and track their progress with clear SLA steps.</p>
+                <a asp-controller="Issues" asp-action="Index" class="btn btn-outline-primary">Open</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6">
+        <div class="card h-100 shadow-sm border-0 opacity-75">
+            <div class="card-body">
+                <h5 class="card-title">📰 Announcements</h5>
+                <p class="card-text text-muted">Community updates and planned maintenance (coming soon).</p>
+                <button class="btn btn-secondary" disabled>Coming Soon</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6">
+        <div class="card h-100 shadow-sm border-0">
+            <div class="card-body">
+                <h5 class="card-title">📞 Contact Municipality</h5>
+                <p class="card-text text-muted">Tel: 0800-123-456 · Email: support@municipal.org</p>
+                <a href="mailto:support@municipal.org" class="btn btn-outline-dark">Email</a>
+            </div>
+        </div>
+    </div>
+</div>
+<br />
+<div class="col-md-6">
+    <div class="card h-100 shadow-sm border-0 opacity-75">
+        <div class="card-body">
+            <h5 class="card-title">📬 Service Request Status</h5>
+            <p class="card-text text-muted">
+                Track the progress of your reported issues from submission to resolution (coming soon).
+            </p>
+            <button class="btn btn-secondary" disabled>Coming Soon</button>
+        </div>
+    </div>
+</div>

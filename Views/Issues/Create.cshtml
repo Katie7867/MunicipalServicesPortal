@@ -1,0 +1,79 @@
+﻿@model MunicipalServicesMvc.Models.IssueReport
+@{
+    Layout = "_Layout";
+}
+<h3 class="mb-3">Submit a New Issue</h3>
+
+<div id="loadingOverlay">
+    <div class="spinner-border" role="status" aria-hidden="true"></div>
+    <span class="ms-2">Uploading…</span>
+</div>
+
+<form asp-action="Create" asp-antiforgery="false"
+      method="post" enctype="multipart/form-data" class="row g-3">
+    <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+
+    <div class="col-12">
+        <label asp-for="Location" class="form-label"></label>
+        <input asp-for="Location" class="form-control" placeholder="e.g., 45 Smith Street, Ward 3" />
+        <span class="text-danger" asp-validation-for="Location"></span>
+    </div>
+
+    <div class="col-md-6">
+        <label asp-for="Category" class="form-label"></label>
+        <select asp-for="Category" class="form-select"
+                asp-items="Html.GetEnumSelectList<MunicipalServicesMvc.Models.IssueCategory>()">
+            <option value="">-- choose --</option>
+        </select>
+        <span class="text-danger" asp-validation-for="Category"></span>
+    </div>
+
+    <div class="col-12">
+        <label asp-for="Description" class="form-label"></label>
+        <textarea asp-for="Description" class="form-control" rows="5" placeholder="Describe the problem..."></textarea>
+        <span class="text-danger" asp-validation-for="Description"></span>
+    </div>
+
+    <div class="col-md-8">
+        <label class="form-label">Attach Media (jpg, png, pdf)</label>
+        <input type="file" name="mediaFile" class="form-control" />
+        <small class="text-muted">Optional</small>
+    </div>
+
+    <div class="col-md-4">
+        <label class="form-label">Progress</label>
+        <div class="progress"><div class="progress-bar progress-bar-striped" style="width:75%">Step 3 of 4</div></div>
+        <div class="form-text">Typical review in <strong>3 working days</strong>.</div>
+    </div>
+
+    <div class="col-12 d-flex gap-2">
+        <button type="submit" class="btn btn-success">Submit</button>
+        <a asp-controller="Home" asp-action="Index" class="btn btn-outline-secondary">Cancel</a>
+        <a asp-controller="Home" asp-action="Index" class="btn btn-outline-secondary">Back to Menu</a>
+    </div>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        const form = document.querySelector('form');
+        const overlay = document.getElementById('loadingOverlay');
+
+        if (overlay && form) {
+          form.addEventListener('submit', function () {
+            // show overlay
+            overlay.classList.add('show');
+
+            // disable only the submit button so the form still posts values
+            const submitBtn = form.querySelector('button[type="submit"]');
+            if (submitBtn) {
+              submitBtn.disabled = true;
+              submitBtn.textContent = 'Submitting…';
+            }
+
+            
+          });
+        }
+    </script>
+}
+

@@ -1,0 +1,39 @@
+﻿@model IEnumerable<MunicipalServicesMvc.Models.IssueReport>
+@{
+    Layout = "_Layout";
+}
+<h3 class="mb-3">Your Logged Issues</h3>
+
+<table class="table table-hover bg-white shadow-sm">
+    <thead class="table-light">
+        <tr>
+            <th>Created</th>
+            <th>Category</th>
+            <th>Location</th>
+            <th>Status</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var r in Model)
+        {
+            <tr>
+                <td>@r.CreatedAt.ToString("g")</td>
+                <td>@r.Category</td>
+                <td>@r.Location</td>
+                <td>
+                    <span class="badge @(r.Status switch {
+          "Received" => "bg-secondary",
+          "Assigned" => "bg-info",
+          "InProgress" => "bg-warning text-dark",
+          "Resolved" => "bg-success",
+          _ => "bg-dark"
+        })">@r.Status</span>
+                </td>
+                <td><a asp-action="Details" asp-route-id="@r.Id" class="btn btn-sm btn-outline-primary">Open</a></td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<a asp-controller="Home" asp-action="Index" class="btn btn-outline-secondary">Back to Menu</a>
