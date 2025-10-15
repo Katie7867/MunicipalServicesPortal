@@ -1,172 +1,198 @@
-**Municipal Services Portal (ASP.NET Core MVC)**
+<p align="center">
+  <img src="https://upload.wikimedia.org/wikipedia/en/thumb/5/54/EThekwini_Municipality_logo.svg/640px-EThekwini_Municipality_logo.svg.png" width="220" alt="EThekwini Logo"/>
+</p>
 
-- Report local service issues with transparent status & SLAs
+# 🌆 Municipal Services Portal
 
-- A polished, responsive ASP.NET Core MVC web app that lets residents report municipal issues, then track progress through clear stages (Received → Assigned → In Progress → Resolved). The app implements a user-engagement strategy focused on status visibility + SLA expectations and stores reports with a custom singly linked list (no built-in lists/arrays), meeting the rubric for custom data structures.
+The **Municipal Services Portal** is an **ASP.NET MVC web application** developed in **C#** for the **EThekwini Municipality**.  
+It allows citizens to **report service issues**, **view community events**, **read official announcements**, and **track municipal activities** in a clean, responsive, and user-friendly interface.
 
-## Table of Contents
+---
 
-1. Introduction
-2.Features
-3.Engagement Strategy
-4.Technology Stack
-5.Project Structure
-6.Prerequisites
-7.Installation & Setup
-8.Build & Run
-9.How to Use
-10.Demo Video
-11.Troubleshooting
-12.Reference List
+## 📖 Table of Contents
 
+1. [Introduction](#introduction)  
+2. [Purpose](#purpose)  
+3. [Objectives](#objectives)  
+4. [System Overview](#system-overview)  
+5. [Features](#features)  
+6. [User Guide](#user-guide)  
+7. [Technical Stack](#technical-stack)  
+8. [Installation & Setup](#installation--setup)  
+9. [Repository Links](#repository-links)  
+10. [Demo Videos](#demo-videos)  
+11. [References](#references)  
+12. [AI Usage Disclosure](#ai-usage-disclosure)
 
-🟢 Introduction
+---
 
-This portal enables residents to submit municipal issues (e.g., water, electricity, sanitation, roads, safety) with an optional attachment, then view a live status timeline with indicative SLAs. The UI is intentionally not “three plain buttons”: it uses cards, toasts, and micro-animations to look professional and support engagement.
+## 🟢 Introduction
 
-🟠 Features
+In South Africa’s growing digital governance landscape, **Municipal Services Portal** bridges the communication gap between **citizens and local municipalities**.  
+Developed for the **IIE Varsity College PROG7312** project, it demonstrates real-world municipal service management using **ASP.NET MVC** architecture.
 
-- *Report Issue*: Location, Category, Description, optional media upload (.jpg/.png/.pdf).
-- *Transparent Status* : Clear four-step lifecycle (Received → Assigned → In Progress → Resolved), SLA hint, and timeline on the Details page.
-- *Responsive UI* : Bootstrap 5 grid, mobile-first design, hover card lifts, animated progress.
-- *Feedback* : Success/error toasts for immediate user feedback.
-- *View Reports* : Table with colour-coded status badges.
-- *Coming Soon Tiles* : “Local Events & Announcements” and “Service Request Status” tiles visible but disabled (per brief).
+This system is part of a two-phase development:
+- **Part 1:** Foundational MVC structure and issue reporting.
+- **Part 2:** Extended functionality — announcements, recommendations, event publishing, and UI/UX polish.
 
-🟢 Engagement Strategy
+---
 
-Transparent Status & SLAs reduce uncertainty and drive repeat usage. This aligns with inclusive-innovation concerns in South African municipalities, where residents often lack feedback after submission and feel excluded from processes. By making the journey visible with predictable windows, the UI builds trust and accountability without heavy back-office changes (Hart, Booyens & Sinyolo, 2020).
+## 🟠 Purpose
 
-🟠 Technology Stack
+The purpose of the system is to create a **centralized online platform** where users can:
+- Log municipal issues (e.g., water leaks, power outages).  
+- Track the progress of their submissions.  
+- Stay informed on local events and announcements.  
+- Interact with an accessible, reliable, and visually appealing web interface.
 
-## Framework: ASP.NET Core MVC (C#)
-## UI: Bootstrap 5 + custom CSS (micro-animations, toasts)
-## Persistence: NDJSON (1 report per line) on disk
-## Custom Data Structure: ReportLinkedList + ReportNode (no List<>/arrays)
-## Target: Windows / macOS / Linux (.NET SDK)
+---
 
-🟢 Project Structure
+## 🎯 Objectives
 
-MunicipalServicesMvc/
-├─ Controllers/
-│  └─ IssuesController.cs               # Create, Details, Index, Advance
-├─ Models/
-│  ├─ IssueReport.cs                    # DataAnnotations for validation
-│  ├─ IssueCategory.cs                  # Enum (Water/Electricity/...)
-│  └─ ValidationHelpers.cs              # File extension checks
-├─ DataStructures/
-│  ├─ ReportNode.cs                     # Node for singly linked list
-│  └─ ReportLinkedList.cs               # Custom singly linked list
-├─ Services/
-│  └─ IssueRepository.cs                # Thread-safe IO + custom list
-├─ Views/
-│  ├─ Home/Index.cshtml                 # Main menu tiles
-│  ├─ Issues/Create.cshtml              # Submit form + SLA cue + spinner
-│  ├─ Issues/Details.cshtml             # Timeline + “Simulate Next Step” (demo)
-│  ├─ Issues/Index.cshtml               # Reports table + status badges
-│  └─ Shared/_Layout.cshtml             # Navbar, toasts, modal, scripts
-│     └─ _Toasts.cshtml                 # Bootstrap toasts (success/error)
-├─ wwwroot/
-│  ├─ css/site.css                      # Styling + animations
-│  ├─ img/logo.png                      # Placeholder logo
-│  └─ uploads/                          # Saved attachments at runtime
-└─ Program.cs                            # Pipeline + Session-backed TempData
+- Build an **interactive ASP.NET MVC** application using **C#** and **Razor Views**.  
+- Store and manage events, reports, and announcements dynamically.  
+- Provide **search, filtering, and sorting** functionality for municipal data.  
+- Demonstrate use of **data structures** like queues, dictionaries, and linked lists.  
+- Implement **clean UI/UX** using custom **CSS** and **Bootstrap 5**.  
+- Ensure accessibility and responsiveness across devices.
 
+---
 
-Save path for data
-Windows: %APPDATA%\MunicipalServicesMvc\issues.ndjson
-Linux/macOS: ~/.config/MunicipalServicesMvc/issues.ndjson
+## ⚙️ System Overview
 
-🧪  Prerequisites
+The project follows the **Model–View–Controller (MVC)** architectural pattern:
 
--.NET 8 SDK (or your targeted SDK)
--Visual Studio 2022 (Windows) or VS Code/Rider
+| Layer | Description |
+|-------|--------------|
+| **Model** | Defines data entities such as `EventItem` and `IssueReport`. |
+| **View** | Razor Pages render dynamic HTML using Bootstrap and custom CSS. |
+| **Controller** | Handles logic for events, announcements, and issue submissions. |
 
+### 🧠 Data Handling
+- Event data is stored in **NDJSON files** (Newline-Delimited JSON).  
+- Uses **Queues** for issue submissions and **PriorityQueues** for event scheduling.  
+- Automatically **seeds demo data** for announcements and events.  
 
+---
 
-🟠 Installation & Setup
+## 🧩 Features
 
-1. Clone the repo
+### Citizen Services
+- 🛠 **Report an Issue** — submit service complaints with category and attachments.  
+- 📊 **View Logged Reports** — track progress across four SLA stages (Received → Assigned → In Progress → Resolved).  
 
-git clone https://github.com/VCDN-2025/prog7312-poe-part-1-ST10258766.git
+### Community Information
+- 🎪 **Events & Announcements** — view, search, and filter local events and official notices.  
+- 📰 **Official Announcements** — displayed with a gold badge and left border highlight.  
+- 💡 **Recommendation Section** — suggests relevant upcoming events.
 
+### Admin & Demo Tools
+- ⚡ **Publish Next (Demo)** — simulate publishing queued events for testing.  
+- 🟡 **Announcements Rail** — distinct styling for municipal alerts.  
 
-▶️ Build & Run
-Option A — Visual Studio (recommended)
+---
 
-Open the folder/solution in Visual Studio 2022.
+## 🖥 User Guide
 
-In the run dropdown, select the Project profile (not IIS Express).
+### 🏠 Home Dashboard
+- Navigate to **Report Issue**, **View Reports**, **Events & Announcements**, or **Contact Municipality**.  
+- Interactive cards provide clear entry points for each module.
 
-Press F5.
+### 🧾 Reporting an Issue
+1. Go to **Report an Issue**.  
+2. Fill in location, category, and description.  
+3. Optionally upload an image or PDF.  
+4. Submit to queue and track under **View Reports**.
 
-The app opens at http(s)://localhost:<port>/.
+### 🗓 Viewing Events
+- Use filters for **date**, **category**, or **search**.  
+- Click **Open** for detailed information.  
+- **Publish Next (Demo)** seeds a new event from queue.
 
-Option B — dotnet CLI
-dotnet build
-dotnet run
+### 🗣 Announcements
+- Automatically seeded municipal notices (e.g., outages, maintenance).  
+- Highlighted visually with **gold badges and left accent**.
 
+---
 
-Open the URL printed in the console (e.g., http://localhost:5251).
+## 🧰 Technical Stack
 
-Static files are served via app.UseStaticFiles() (already configured).
+| Component | Technology |
+|------------|-------------|
+| **Framework** | ASP.NET MVC (.NET 8, C#) |
+| **Frontend** | Razor Views, Bootstrap 5, Custom CSS |
+| **Database** | NDJSON (lightweight file persistence) |
+| **IDE** | Visual Studio 2022 |
+| **Version Control** | Git + GitHub |
+| **Architecture** | MVC (Model–View–Controller) |
+| **Data Structures** | Queue, Linked List, Dictionary, SortedDictionary, PriorityQueue |
 
-🧭 How to Use
+---
 
-Home (Main Menu)
+## 🧑‍💻 Installation & Setup
 
-Click Report Issue to open the submission form.
+### 🧾 Prerequisites
+- **Windows 10/11**  
+- **Visual Studio 2022** with **.NET 8 SDK**  
+- **Git** installed and configured  
 
-Note the Coming Soon tiles for “Local Events & Announcements” and “Service Request Status” (per brief).
+### ⚙️ Steps to Clone and Run
+```bash
+# 1. Clone the repository
+git clone https://github.com/VCDN-2025/prog7312-poe-part-2-ST10258766.git
 
-Report a New Issue
+# 2. Open in Visual Studio
+cd prog7312-poe-part-2-ST10258766
 
-Enter Location, select Category, and write a Description (≥ 10 chars).
+## 🧑‍💻 Running the Application
 
-Optionally attach media (.jpg/.png/.pdf).
+1. Open the solution file `.sln` in **Visual Studio**.  
+2. Set **MunicipalServicesMvc** as the **Startup Project**.  
+3. Run using **IIS Express** or press **Ctrl + F5**.  
+4. The system will automatically **seed demo events and announcements**.  
+5. Use the **navbar** to explore all modules including:  
+   - Report Issues  
+   - View Reports  
+   - Events & Announcements  
+   - Contact Municipality  
 
-Click Submit. You will see success toasts, then be redirected to the Details page.
+---
 
-Track Status
+## 🔗 Repository Links
 
-On Details, view the four steps: Received → Assigned → In Progress → Resolved.
+- **GitHub (Part 1):** [prog7312-poe-part-1-ST10258766](https://github.com/VCDN-2025/prog7312-poe-part-1-ST10258766.git)  
+- **GitHub (Part 2):** [prog7312-poe-part-2-ST10258766](https://github.com/VCDN-2025/prog7312-poe-part-2-ST10258766.git)
 
-A typical review SLA note is displayed (e.g., ~3 working days).
+---
 
-For demos, use Simulate Next Step to advance the status.
+## 🎥 Demo Videos
 
-View Reports
+- **Part 1 Demo:** [Watch on YouTube](https://youtu.be/mHIzIFvs3Ms)  
+- **Part 2 Demo:** [Watch on YouTube](https://youtube.com/shorts/5G4xbcQse6I)
 
-See a table of logged issues with colour-coded badges.
+---
 
-Click Open to view a specific report.
+## 📚 References
 
-Navigation
+Microsoft, 2024. *ASP.NET Core MVC Documentation.* [online] Available at: <https://learn.microsoft.com/aspnet/core/mvc/> [Accessed 16 October 2025].  
+Microsoft, 2024. *PriorityQueue\<TElement,TPriority> Class.* [online] Available at: <https://learn.microsoft.com/dotnet/api/system.collections.generic.priorityqueue-2> [Accessed 16 October 2025].  
+Microsoft, 2024. *SortedDictionary\<TKey,TValue> Class.* [online] Available at: <https://learn.microsoft.com/dotnet/api/system.collections.generic.sorteddictionary-2> [Accessed 16 October 2025].  
+Bootstrap, 2024. *Bootstrap v5 Documentation.* [computer program] Available at: <https://getbootstrap.com/> [Accessed 16 October 2025].  
+Bootstrap Icons, 2024. *Bootstrap Icons.* [icon set] Available at: <https://icons.getbootstrap.com/> [Accessed 16 October 2025].  
+EThekwini Municipality, 2025. *Official Logo & Brand Assets.* [image] Available at: <https://www.durban.gov.za/> [Accessed 16 October 2025].
 
-Use Back to Menu buttons or the top navbar to return to the main page.
+---
 
-🎥 Demo Video
+## 🤖 AI Usage Disclosure
 
+AI tools (**ChatGPT**) were used to:  
+- Enhance the **readability and styling** of the README.  
+- Assist with **error handling and CSS adjustments**.  
+- Generate **placeholder demo data** for events and announcements.  
 
+All **core development, debugging, and structure** were completed manually in **C#** and **ASP.NET MVC**.
 
-Suggested flow:
+<p align="center">
+  <img src="https://media4.giphy.com/media/v1.Y2lkPWFkZWE2ZTUyOHlhOWRwd204N2poZ2NjMjhnNGwwbTZqbnJ6Mmt3aWg2OGNoY21oaSZlcD12MV9naWZzX3NlYXJjaCZjdD1n/NFgM484nJxhYpvDz9C/giphy.gif" width="420"/>
+</p>
 
-Home → Report Issue
-
-Fill form + attach image → Submit
-
-See toasts → Details timeline + SLA
-
-Click Simulate Next Step twice
-
-Open View Reports → show badges
-
-Back to Menu → show Coming Soon tiles
-
-
-
-🧾 Reference List
-
-Hart, T.G.B., Booyens, I. & Sinyolo, S., 2020. Innovation for development in South Africa: experiences with basic service technologies in distressed municipalities. Forum for Development Studies, 47(1), pp.23–47. https://doi.org/10.1080/08039410.2019.1654543
-
-Use in-text citations in your report where relevant, e.g. “…participation gaps in distressed municipalities (Hart, Booyens & Sinyolo, 2020).”
