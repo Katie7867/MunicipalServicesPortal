@@ -1,8 +1,8 @@
 <p align="center">
-  <img src="https://upload.wikimedia.org/wikipedia/en/thumb/5/54/EThekwini_Municipality_logo.svg/640px-EThekwini_Municipality_logo.svg.png" width="220" alt="EThekwini Logo"/>
+  <img src="https://cdn.careers24.com/_resx/imageresource/59E02E60944DB5CB5F1D40C8F0BFAC0E94CE09A1-314753-1024-300-0" width="220" alt="EThekwini Logo"/>
 </p>
 
-# 🌆 Municipal Services Portal
+#  Municipal Services Portal
 
 The **Municipal Services Portal** is an **ASP.NET MVC web application** developed in **C#** for the **EThekwini Municipality**.  
 It allows citizens to **report service issues**, **view community events**, **read official announcements**, and **track municipal activities** in a clean, responsive, and user-friendly interface.
@@ -192,7 +192,5 @@ AI tools (**ChatGPT**) were used to:
 
 All **core development, debugging, and structure** were completed manually in **C#** and **ASP.NET MVC**.
 
-<p align="center">
-  <img src="https://media4.giphy.com/media/v1.Y2lkPWFkZWE2ZTUyOHlhOWRwd204N2poZ2NjMjhnNGwwbTZqbnJ6Mmt3aWg2OGNoY21oaSZlcD12MV9naWZzX3NlYXJjaCZjdD1n/NFgM484nJxhYpvDz9C/giphy.gif" width="420"/>
-</p>
+
 
