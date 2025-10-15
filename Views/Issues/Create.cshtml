@@ -2,7 +2,7 @@
 @{
     Layout = "_Layout";
 }
-<h3 class="mb-3">Submit a New Issue</h3>
+<h3 class="mb-3 section-title">Submit a New Issue</h3>
 
 <div id="loadingOverlay">
     <div class="spinner-border" role="status" aria-hidden="true"></div>
@@ -43,7 +43,7 @@
     <div class="col-md-4">
         <label class="form-label">Progress</label>
         <div class="progress"><div class="progress-bar progress-bar-striped" style="width:75%">Step 3 of 4</div></div>
-        <div class="form-text">Typical review in <strong>3 working days</strong>.</div>
+        <div class="form-text suggest-note">Typical review in <strong>~3 working days</strong>.</div>
     </div>
 
     <div class="col-12 d-flex gap-2">
@@ -61,19 +61,14 @@
 
         if (overlay && form) {
           form.addEventListener('submit', function () {
-            // show overlay
             overlay.classList.add('show');
 
-            // disable only the submit button so the form still posts values
             const submitBtn = form.querySelector('button[type="submit"]');
             if (submitBtn) {
               submitBtn.disabled = true;
               submitBtn.textContent = 'Submitting…';
             }
-
-            
           });
         }
     </script>
 }
-

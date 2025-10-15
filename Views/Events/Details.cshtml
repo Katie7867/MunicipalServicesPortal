@@ -1,0 +1,35 @@
+﻿@model MunicipalServicesMvc.Models.EventItem
+@{
+    Layout = "_Layout";
+}
+
+<div class="card shadow-sm">
+    <div class="card-body">
+        <div class="d-flex justify-content-between align-items-center">
+            <h3 class="mb-0">@Model.Title</h3>
+            <div class="d-flex align-items-center gap-2">
+                @if (Model.IsAnnouncement)
+                {
+                    <span class="badge badge-announcement" title="Official municipal announcement">Announcement</span>
+                }
+                <span class="badge bg-category">@Model.Category</span>
+            </div>
+        </div>
+
+        <div class="d-flex align-items-center gap-2 mt-2">
+            <span class="date-pill" title="@Model.StartsAt.ToString("dddd, dd MMM yyyy HH:mm")">
+                @Model.StartsAt.ToString("dd MMM")
+            </span>
+            <p class="text-muted mb-0">
+                <strong>@Model.StartsAt:dddd, dd MMM yyyy</strong>
+                · @Model.StartsAt:HH\\:mm – @Model.EndsAt:HH\\:mm
+                · <span class="text-body">@Model.Venue</span>
+            </p>
+        </div>
+
+        <hr />
+        <p>@Model.Summary</p>
+
+        <a asp-action="Index" class="btn btn-outline-secondary">Back to Events</a>
+    </div>
+</div>

@@ -27,6 +27,17 @@ namespace MunicipalServicesMvc
                 options.Cookie.IsEssential = true;
             });
 
+            // Events repository (NDJSON path)
+            var eventsPath = Path.Combine(
+                Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData),
+                "MunicipalServicesMvc", "events.ndjson");
+            Directory.CreateDirectory(Path.GetDirectoryName(eventsPath)!);
+            builder.Services.AddSingleton(new EventsRepository(eventsPath));
+
+            // Recommender needs session access
+            builder.Services.AddHttpContextAccessor();
+            builder.Services.AddScoped<EventRecommender>();
+
             // Wire a singleton repository with a persisted NDJSON file
             var savePath = Path.Combine(
                 Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData),

@@ -3,7 +3,7 @@
     Layout = "_Layout";
     string stepClass(string s) => s == Model.Status ? "active" : "";
 }
-<h3 class="mb-3">Issue @Model.Id</h3>
+<h3 class="mb-3 section-title">Issue @Model.Id</h3>
 
 <div class="row g-3">
     <div class="col-md-8">
@@ -12,12 +12,19 @@
                 <dl class="row">
                     <dt class="col-sm-3">Category</dt>
                     <dd class="col-sm-9">@Model.Category</dd>
+
                     <dt class="col-sm-3">Location</dt>
                     <dd class="col-sm-9">@Model.Location</dd>
+
                     <dt class="col-sm-3">Description</dt>
                     <dd class="col-sm-9">@Model.Description</dd>
+
                     <dt class="col-sm-3">Created</dt>
-                    <dd class="col-sm-9">@Model.CreatedAt.ToString("f")</dd>
+                    <dd class="col-sm-9">
+                        <span class="date-pill me-2">@Model.CreatedAt.ToString("dd MMM")</span>
+                        <span class="text-muted">@Model.CreatedAt.ToString("f")</span>
+                    </dd>
+
                     <dt class="col-sm-3">Media</dt>
                     <dd class="col-sm-9">
                         @if (!string.IsNullOrEmpty(Model.MediaPath))
@@ -44,7 +51,7 @@
                     <li class="list-group-item @(stepClass("InProgress"))">In Progress</li>
                     <li class="list-group-item @(stepClass("Resolved"))">Resolved</li>
                 </ol>
-                <p class="mt-2 text-muted">Typical review: <strong>~3 working days</strong>.</p>
+                <p class="mt-2 suggest-note">Typical review: <strong>~3 working days</strong>.</p>
 
                 <form asp-action="Advance" method="post" class="mt-2">
                     <input type="hidden" name="id" value="@Model.Id" />
@@ -52,7 +59,6 @@
                             data-confirm="Advance this request to the next step?">
                         Simulate Next Step
                     </button>
-                  
                     <a asp-controller="Home" asp-action="Index" class="btn btn-outline-secondary ms-2">Back to Menu</a>
                 </form>
             </div>

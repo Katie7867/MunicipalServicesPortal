@@ -2,6 +2,7 @@
     Layout = "_Layout";
 }
 <div class="row g-4 mt-2">
+
     <div class="col-md-6">
         <div class="card h-100 shadow-sm border-0">
             <div class="card-body">
@@ -23,11 +24,14 @@
     </div>
 
     <div class="col-md-6">
-        <div class="card h-100 shadow-sm border-0 opacity-75">
+        <div class="card h-100 shadow-sm border-0">
             <div class="card-body">
-                <h5 class="card-title">📰 Announcements</h5>
-                <p class="card-text text-muted">Community updates and planned maintenance (coming soon).</p>
-                <button class="btn btn-secondary" disabled>Coming Soon</button>
+                <h5 class="card-title">🎪 Local Events &amp; Announcements</h5>
+                <p class="card-text text-muted">Find upcoming maintenance, markets, safety briefings and community sessions.</p>
+                <a asp-controller="Events" asp-action="Index" class="btn btn-primary">Browse</a>
+                <!-- Demo publish/submit button uses the gold “btn-demo” style -->
+                <a asp-controller="Events" asp-action="Submit" class="btn btn-demo ms-2">Submit (Demo)</a>
+                <div class="suggest-note mt-2">Announcements are shown with a gold badge and left accent.</div>
             </div>
         </div>
     </div>
@@ -41,8 +45,11 @@
             </div>
         </div>
     </div>
+
 </div>
+
 <br />
+
 <div class="col-md-6">
     <div class="card h-100 shadow-sm border-0 opacity-75">
         <div class="card-body">

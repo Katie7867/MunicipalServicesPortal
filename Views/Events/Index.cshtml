@@ -1,0 +1,143 @@
+﻿@model MunicipalServicesMvc.Controllers.EventsIndexVm
+@{
+    ViewBag.Title = "Local Events & Announcements";
+    Layout = "_Layout";
+}
+
+<h2 class="mb-3">Local Events &amp; Announcements</h2>
+
+<form method="get" class="row g-3 align-items-end mb-3" id="filterForm">
+    <div class="col-sm-6 col-md-4 col-lg-3">
+        <label class="form-label">Search</label>
+        <input name="q" value="@Model.Q" class="form-control" placeholder="title, summary, tag..." />
+    </div>
+
+    <div class="col-sm-6 col-md-3 col-lg-2">
+        <label class="form-label">Category</label>
+        <select name="category" class="form-select">
+            <option value="All" selected="@(string.IsNullOrWhiteSpace(Model.Category) || Model.Category == "All")">All</option>
+            @foreach (var c in Model.Categories)
+            {
+                <option value="@c" selected="@(string.Equals(Model.Category, c, StringComparison.OrdinalIgnoreCase))">@c</option>
+            }
+        </select>
+    </div>
+
+    <div class="col-sm-6 col-md-3 col-lg-2">
+        <label class="form-label">From</label>
+        <input type="date" name="from" value="@(Model.From?.ToString("yyyy-MM-dd"))" class="form-control" />
+    </div>
+
+    <div class="col-sm-6 col-md-3 col-lg-2">
+        <label class="form-label">To</label>
+        <input type="date" name="to" value="@(Model.To?.ToString("yyyy-MM-dd"))" class="form-control" />
+    </div>
+
+    <div class="col-sm-6 col-md-3 col-lg-3">
+        <label class="form-label">Sort</label>
+        <div class="d-flex gap-2">
+            <select name="sort" class="form-select">
+                <option value="date" selected="@(Model.Sort?.ToLower() == "date")">Date</option>
+                <option value="name" selected="@(Model.Sort?.ToLower() == "name")">Name</option>
+                <option value="category" selected="@(Model.Sort?.ToLower() == "category")">Category</option>
+            </select>
+            <select name="dir" class="form-select">
+                <option value="asc" selected="@(Model.Dir?.ToLower() == "asc")">Asc</option>
+                <option value="desc" selected="@(Model.Dir?.ToLower() == "desc")">Desc</option>
+            </select>
+        </div>
+    </div>
+
+    <div class="col-12 d-flex gap-2">
+        <button type="submit" class="btn btn-primary" id="applyBtn">Apply</button>
+        <a asp-action="Index" class="btn btn-outline-secondary">Clear</a>
+
+        <form asp-action="PublishNext" method="post" class="ms-auto">
+            @Html.AntiForgeryToken()
+            <button class="btn btn-demo">Publish Next (Demo)</button>
+        </form>
+    </div>
+</form>
+
+@if (TempData["Ok"] is string ok)
+{
+    <div class="alert alert-success">@ok</div>
+}
+@if (TempData["Err"] is string err)
+{
+    <div class="alert alert-danger">@err</div>
+}
+
+<!-- Events grid (not announcements) -->
+@if (Model.Items.Count == 0)
+{
+    <div class="empty-state card border-0 text-center p-4 bg-light">
+        <div class="h5 mb-2">No events match your filters</div>
+        <div class="text-muted">Try widening your dates, clearing search terms, or choosing “All” categories.</div>
+    </div>
+}
+else
+{
+    <div class="row g-3">
+        @foreach (var e in Model.Items)
+        {
+            <div class="col-md-6 col-lg-4">
+                @await Html.PartialAsync("_EventCard", e)
+            </div>
+        }
+    </div>
+}
+
+<a asp-controller="Home" asp-action="Index" class="btn btn-outline-secondary mt-4">Back to dashboard</a>
+
+<hr class="my-4" />
+
+<!-- Announcements rail -->
+<h5 class="mb-3">Announcements</h5>
+@if (Model.Announcements.Count == 0)
+{
+    <div class="text-muted">No announcements at the moment.</div>
+}
+else
+{
+    <div class="row g-3">
+        @foreach (var a in Model.Announcements)
+        {
+            <div class="col-md-6 col-lg-4">
+                @await Html.PartialAsync("_EventCard", a)
+            </div>
+        }
+    </div>
+}
+
+<hr class="my-4" />
+
+<!-- Suggested for you (goes LAST) -->
+<h5 class="mb-1">Suggested for you</h5>
+<div class="suggest-note mb-3">Based on your recent searches & clicks</div>
+@if (Model.Recommended.Count == 0)
+{
+    <div class="text-muted">No suggestions yet — browse a few categories and this will start to adapt.</div>
+}
+else
+{
+    <div class="row g-3">
+        @foreach (var r in Model.Recommended)
+        {
+            <div class="col-md-6 col-lg-4">
+                @await Html.PartialAsync("_EventCard", r)
+            </div>
+        }
+    </div>
+}
+
+@section Scripts {
+    <script>
+        // tiny progress feedback
+        const btn = document.getElementById('applyBtn');
+        document.getElementById('filterForm')?.addEventListener('submit', () => {
+            btn.disabled = true;
+            btn.textContent = 'Applying…';
+        });
+    </script>
+}
