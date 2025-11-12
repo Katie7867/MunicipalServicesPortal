@@ -101,15 +101,19 @@ Each structure supports the “Service Request Status” dashboard, improving an
 ```bash
 # 1. Clone repository
 git clone https://github.com/VCDN-2025/prog7312-poe-part-2-ST10258766.git
-cd prog7312-poe-part-2-ST10258766
+cd prog7312-poe-part-2-ST10258766```
 
+```bash
 # 2. Open and run
 # Open MunicipalServicesMvc.sln in Visual Studio
 # Set 'MunicipalServicesMvc' as Startup Project
 # Run with IIS Express or Ctrl + F5
+```
 When launched, demo data for issues, events, and announcements will automatically seed.
 
----
+----
+
+
 
 ## 🧰 Technical Stack
 
