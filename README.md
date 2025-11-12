@@ -2,195 +2,176 @@
   <img src="https://cdn.careers24.com/_resx/imageresource/59E02E60944DB5CB5F1D40C8F0BFAC0E94CE09A1-314753-1024-300-0" width="220" alt="EThekwini Logo"/>
 </p>
 
-#  Municipal Services Portal
+# 🌍 Municipal Services Portal — ASP.NET MVC (PROG7312)
 
-The **Municipal Services Portal** is an **ASP.NET MVC web application** developed in **C#** for the **EThekwini Municipality**.  
-It allows citizens to **report service issues**, **view community events**, **read official announcements**, and **track municipal activities** in a clean, responsive, and user-friendly interface.
+**Author:** Khatija Moosa Amod (ST10258766)  
+**Institution:** IIE Varsity College — Durban North  
+**Module:** Programming 3B (PROG7312)  
+**Project:** Full Functioning Municipal Services Application (POE Part 3)  
+**Framework:** ASP.NET MVC (C# / .NET 8)  
 
 ---
 
 ## 📖 Table of Contents
-
-1. [Introduction](#introduction)  
-2. [Purpose](#purpose)  
-3. [Objectives](#objectives)  
-4. [System Overview](#system-overview)  
-5. [Features](#features)  
-6. [User Guide](#user-guide)  
-7. [Technical Stack](#technical-stack)  
-8. [Installation & Setup](#installation--setup)  
-9. [Repository Links](#repository-links)  
-10. [Demo Videos](#demo-videos)  
-11. [References](#references)  
-12. [AI Usage Disclosure](#ai-usage-disclosure)
+1. [Introduction](#introduction)
+2. [Purpose](#purpose)
+3. [System Overview](#system-overview)
+4. [Data Structures Implemented](#data-structures-implemented)
+5. [Key Features](#key-features)
+6. [User Guide](#user-guide)
+7. [Installation & Setup](#installation--setup)
+8. [Technical Stack](#technical-stack)
+9. [Change Log (Part 1 → 3)](#change-log-part13)
+10. [Repository Links](#repository-links)
+11. [Demo Videos](#demo-videos)
+12. [References](#references)
+13. [AI Usage Declaration](#ai-usage-declaration)
 
 ---
 
 ## 🟢 Introduction
-
-In South Africa’s growing digital governance landscape, **Municipal Services Portal** bridges the communication gap between **citizens and local municipalities**.  
-Developed for the **IIE Varsity College PROG7312** project, it demonstrates real-world municipal service management using **ASP.NET MVC** architecture.
-
-This system is part of a two-phase development:
-- **Part 1:** Foundational MVC structure and issue reporting.
-- **Part 2:** Extended functionality — announcements, recommendations, event publishing, and UI/UX polish.
+The **Municipal Services Portal** is a web-based application designed to help residents of **EThekwini Municipality** report service issues, track their progress, and stay informed through announcements and events.  
+It was developed as part of the **PROG7312 Portfolio of Evidence**, evolving over three phases that reflect realistic municipal innovation aligned with civic engagement goals (Hart et al., 2020).
 
 ---
 
 ## 🟠 Purpose
-
-The purpose of the system is to create a **centralized online platform** where users can:
-- Log municipal issues (e.g., water leaks, power outages).  
-- Track the progress of their submissions.  
-- Stay informed on local events and announcements.  
-- Interact with an accessible, reliable, and visually appealing web interface.
-
----
-
-## 🎯 Objectives
-
-- Build an **interactive ASP.NET MVC** application using **C#** and **Razor Views**.  
-- Store and manage events, reports, and announcements dynamically.  
-- Provide **search, filtering, and sorting** functionality for municipal data.  
-- Demonstrate use of **data structures** like queues, dictionaries, and linked lists.  
-- Implement **clean UI/UX** using custom **CSS** and **Bootstrap 5**.  
-- Ensure accessibility and responsiveness across devices.
+The portal demonstrates how **information systems can improve transparency and accountability** in local government.  
+Citizens can submit issues (e.g., leaks or power faults), monitor progress through four SLA stages, and explore local events or updates from the municipality.
 
 ---
 
 ## ⚙️ System Overview
-
-The project follows the **Model–View–Controller (MVC)** architectural pattern:
+The application follows the **Model–View–Controller (MVC)** pattern for maintainability:
 
 | Layer | Description |
 |-------|--------------|
-| **Model** | Defines data entities such as `EventItem` and `IssueReport`. |
-| **View** | Razor Pages render dynamic HTML using Bootstrap and custom CSS. |
-| **Controller** | Handles logic for events, announcements, and issue submissions. |
+| **Model** | Defines entities such as `IssueReport`, `EventItem`, and repositories. |
+| **View** | Razor Views styled with Bootstrap 5 + custom CSS. |
+| **Controller** | Connects user input to backend logic, e.g., `IssuesController`, `StatusController`. |
 
-### 🧠 Data Handling
-- Event data is stored in **NDJSON files** (Newline-Delimited JSON).  
-- Uses **Queues** for issue submissions and **PriorityQueues** for event scheduling.  
-- Automatically **seeds demo data** for announcements and events.  
-
----
-
-## 🧩 Features
-
-### Citizen Services
-- 🛠 **Report an Issue** — submit service complaints with category and attachments.  
-- 📊 **View Logged Reports** — track progress across four SLA stages (Received → Assigned → In Progress → Resolved).  
-
-### Community Information
-- 🎪 **Events & Announcements** — view, search, and filter local events and official notices.  
-- 📰 **Official Announcements** — displayed with a gold badge and left border highlight.  
-- 💡 **Recommendation Section** — suggests relevant upcoming events.
-
-### Admin & Demo Tools
-- ⚡ **Publish Next (Demo)** — simulate publishing queued events for testing.  
-- 🟡 **Announcements Rail** — distinct styling for municipal alerts.  
+All modules integrate into one coherent dashboard:
+- **Report Issues**
+- **View Status**
+- **Events and Announcements**
+- **Ward Clustering Analysis**
 
 ---
 
-## 🖥 User Guide
+## 🧠 Data Structures Implemented
+Part 3 introduces advanced data structures to manage, analyse, and visualise service request data efficiently.
 
-### 🏠 Home Dashboard
-- Navigate to **Report Issue**, **View Reports**, **Events & Announcements**, or **Contact Municipality**.  
-- Interactive cards provide clear entry points for each module.
+| Data Structure | Implementation | Purpose / Benefit |
+|----------------|----------------|-------------------|
+| **Priority Queue** | Ranks issues by urgency (In Progress > Assigned > Received). | Ensures municipal staff handle the most critical cases first (Sedgewick & Wayne, 2016). |
+| **SortedDictionary** | Stores issues by `DateOnly`. | Provides a chronological **timeline** for SLA tracking and accountability. |
+| **Graph (Adjacency List)** | Connects issues sharing common ward/location tokens. | Enables **ward-based clustering** and hotspot analysis for repeated faults. |
+| **Breadth-First Search (BFS)** | Traverses graph from seed node. | Identifies clusters of inter-related issues for data-driven planning. |
 
-### 🧾 Reporting an Issue
-1. Go to **Report an Issue**.  
-2. Fill in location, category, and description.  
-3. Optionally upload an image or PDF.  
-4. Submit to queue and track under **View Reports**.
+Each structure supports the “Service Request Status” dashboard, improving analytical insight and efficiency (Pressman & Maxim, 2020).
 
-### 🗓 Viewing Events
-- Use filters for **date**, **category**, or **search**.  
-- Click **Open** for detailed information.  
-- **Publish Next (Demo)** seeds a new event from queue.
+---
 
-### 🗣 Announcements
-- Automatically seeded municipal notices (e.g., outages, maintenance).  
-- Highlighted visually with **gold badges and left accent**.
+## 🌟 Key Features
+- 🧾 **Service Reporting:** Citizens submit structured issue forms with validation.  
+- 🧭 **Status Dashboard:** Visualises **Top Urgent**, **Timeline**, and **Ward Clusters**.  
+- 🗓 **Events & Announcements:** Separate pages for community events and official notices.  
+- 💬 **Smart Recommendations:** Suggests relevant upcoming events based on previous search patterns.  
+- 🛠 **Ward Validation:** Location dropdown ensures accurate geographic categorisation.  
+- 🎨 **Responsive Design:** Modern, clean interface compatible across devices.  
+
+---
+
+## 👩‍💻 User Guide
+1. **Home Page:** Navigate to *Report Issue*, *View Status*, or *Events & Announcements*.  
+2. **Report Issue:** Complete the form with ward, category, and description.  
+3. **Track Progress:** View your issue under **Service Request Status** with colour-coded badges (Received → Assigned → In Progress → Resolved).  
+4. **View Clusters:** The “Clusters by Location” section shows related reports within the same ward.  
+5. **Events Page:** Browse, search, or filter upcoming events; recommendations appear automatically.  
+
+---
+
+## ⚙️ Installation & Setup
+### 🧾 Prerequisites
+- **Windows 10/11**
+- **Visual Studio 2022** with **.NET 8 SDK**
+- **Git**
+
+### 🔧 Steps
+```bash
+# 1. Clone repository
+git clone https://github.com/VCDN-2025/prog7312-poe-part-2-ST10258766.git
+cd prog7312-poe-part-2-ST10258766
+
+# 2. Open and run
+# Open MunicipalServicesMvc.sln in Visual Studio
+# Set 'MunicipalServicesMvc' as Startup Project
+# Run with IIS Express or Ctrl + F5
+When launched, demo data for issues, events, and announcements will automatically seed.
 
 ---
 
 ## 🧰 Technical Stack
 
-| Component | Technology |
-|------------|-------------|
-| **Framework** | ASP.NET MVC (.NET 8, C#) |
-| **Frontend** | Razor Views, Bootstrap 5, Custom CSS |
-| **Database** | NDJSON (lightweight file persistence) |
+| **Component** | **Technology** |
+|----------------|----------------|
+| **Framework** | ASP.NET MVC (.NET 8 / C#) |
+| **Frontend** | Razor Views + Bootstrap 5 + Custom CSS |
+| **Architecture** | Model–View–Controller |
 | **IDE** | Visual Studio 2022 |
 | **Version Control** | Git + GitHub |
-| **Architecture** | MVC (Model–View–Controller) |
-| **Data Structures** | Queue, Linked List, Dictionary, SortedDictionary, PriorityQueue |
+| **Data Structures** | Priority Queue, SortedDictionary, Graph, BFS |
 
 ---
 
-## 🧑‍💻 Installation & Setup
+## 🔄 Change Log (Part 1 → 3)
 
-### 🧾 Prerequisites
-- **Windows 10/11**  
-- **Visual Studio 2022** with **.NET 8 SDK**  
-- **Git** installed and configured  
-
-### ⚙️ Steps to Clone and Run
-```bash
-# 1. Clone the repository
-git clone https://github.com/VCDN-2025/prog7312-poe-part-2-ST10258766.git
-
-# 2. Open in Visual Studio
-cd prog7312-poe-part-2-ST10258766
-
-## 🧑‍💻 Running the Application
-
-1. Open the solution file `.sln` in **Visual Studio**.  
-2. Set **MunicipalServicesMvc** as the **Startup Project**.  
-3. Run using **IIS Express** or press **Ctrl + F5**.  
-4. The system will automatically **seed demo events and announcements**.  
-5. Use the **navbar** to explore all modules including:  
-   - Report Issues  
-   - View Reports  
-   - Events & Announcements  
-   - Contact Municipality  
+| **Phase** | **Description of Improvements** |
+|------------|---------------------------------|
+| **Part 1** | Implemented user engagement strategy — transparent status updates with SLAs. |
+| **Part 2** | Added Events & Announcements modules; introduced smart recommendations. |
+| **Part 3** | Integrated advanced data structures (Priority Queue, SortedDictionary, Graph BFS), ward validation, improved dashboard visuals, and complete documentation. |
 
 ---
 
 ## 🔗 Repository Links
 
-- **GitHub (Part 1):** [prog7312-poe-part-1-ST10258766](https://github.com/VCDN-2025/prog7312-poe-part-1-ST10258766.git)  
-- **GitHub (Part 2):** [prog7312-poe-part-2-ST10258766](https://github.com/VCDN-2025/prog7312-poe-part-2-ST10258766.git)
+- **Part 1:** [prog7312-poe-part-1-ST10258766](https://github.com/VCDN-2025/prog7312-poe-part-1-ST10258766.git)  
+- **Part 2 & 3:** [prog7312-poe-part-2-ST10258766](https://github.com/VCDN-2025/prog7312-poe-part-2-ST10258766.git)
 
 ---
 
 ## 🎥 Demo Videos
 
-- **Part 1 Demo:** [Watch on YouTube](https://youtu.be/mHIzIFvs3Ms)  
-- **Part 2 Demo:** [Watch on YouTube](https://youtube.com/shorts/5G4xbcQse6I)
+- **Part 1 Demo:** [Watch Here](https://youtu.be/mHIzIFvs3Ms)  
+- **Part 2 Demo:** [Watch Here](https://youtube.com/shorts/5G4xbcQse6I)  
+- **Part 3 Demo:** [Watch Here](https://youtu.be/3-CCS5hYAB0)
 
 ---
 
 ## 📚 References
 
-Microsoft, 2024. *ASP.NET Core MVC Documentation.* [online] Available at: <https://learn.microsoft.com/aspnet/core/mvc/> [Accessed 16 October 2025].  
-Microsoft, 2024. *PriorityQueue\<TElement,TPriority> Class.* [online] Available at: <https://learn.microsoft.com/dotnet/api/system.collections.generic.priorityqueue-2> [Accessed 16 October 2025].  
-Microsoft, 2024. *SortedDictionary\<TKey,TValue> Class.* [online] Available at: <https://learn.microsoft.com/dotnet/api/system.collections.generic.sorteddictionary-2> [Accessed 16 October 2025].  
-Bootstrap, 2024. *Bootstrap v5 Documentation.* [computer program] Available at: <https://getbootstrap.com/> [Accessed 16 October 2025].  
-Bootstrap Icons, 2024. *Bootstrap Icons.* [icon set] Available at: <https://icons.getbootstrap.com/> [Accessed 16 October 2025].  
-EThekwini Municipality, 2025. *Official Logo & Brand Assets.* [image] Available at: <https://www.durban.gov.za/> [Accessed 16 October 2025].
+Microsoft, 2024. *ASP.NET Core MVC Documentation.* [online] Available at: <https://learn.microsoft.com/aspnet/core/mvc/> [Accessed 16 Nov 2025].  
+Microsoft, 2024. *PriorityQueue\<TElement, TPriority> Class.* [online] Available at: <https://learn.microsoft.com/dotnet/api/system.collections.generic.priorityqueue-2> [Accessed 16 Nov 2025].  
+Microsoft, 2024. *SortedDictionary\<TKey, TValue> Class.* [online] Available at: <https://learn.microsoft.com/dotnet/api/system.collections.generic.sorteddictionary-2> [Accessed 16 Nov 2025].  
+Pressman, R.S. & Maxim, B.R., 2020. *Software Engineering: A Practitioner’s Approach.* 9th edn. New York: McGraw-Hill.  
+Sedgewick, R. & Wayne, K., 2016. *Algorithms.* 4th edn. Boston: Addison-Wesley.  
+Sommerville, I., 2016. *Software Engineering.* 10th edn. Boston: Pearson.  
+Hart, T.G.B., Booyens, I. & Sinyolo, S., 2020. ‘Innovation for development in South Africa: experiences with basic service technologies in distressed municipalities.’ *Forum for Development Studies,* 47(1), pp. 23–47. https://doi.org/10.1080/08039410.2019.1654543  
 
 ---
 
-## 🤖 AI Usage Disclosure
+## 🤖 AI Usage Declaration
 
-AI tools (**ChatGPT**) were used to:  
-- Enhance the **readability and styling** of the README.  
-- Assist with **error handling and CSS adjustments**.  
-- Generate **placeholder demo data** for events and announcements.  
+Artificial Intelligence (OpenAI ChatGPT GPT-5) was used **ethically** to:
 
-All **core development, debugging, and structure** were completed manually in **C#** and **ASP.NET MVC**.
+- Refine README language and academic tone.  
+- Suggest structural organization and Markdown formatting.  
+- Correct two syntax errors in `ServiceStatusManager` and `StatusController`.  
 
+All core coding, architecture, UI design, and logic were personally developed by **Khatija Moosa Amod**.  
+AI acted only as an editorial assistant — not as a developer or decision-maker — ensuring the project remains original and authentic.
 
+---
 
+<p align="center"><b>© 2025 Khatija Moosa Amod | Varsity College — PROG7312 POE Part 3</b></p>
