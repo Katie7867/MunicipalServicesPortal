@@ -1,11 +1,12 @@
 ﻿@model MunicipalServicesMvc.Models.EventItem
 
-<div class="card h-100 shadow-sm event-card">
+@* Event tile with stronger announcement styling when IsAnnouncement is true *@
+<div class="card h-100 shadow-sm event-card @(Model.IsAnnouncement ? "announcement-card" : "")">
     @if (!string.IsNullOrWhiteSpace(Model.BannerUrl))
     {
         <img src="@Model.BannerUrl" class="card-img-top" alt="banner">
     }
-    <div class="card-body">
+    <div class="card-body position-relative">
         <div class="d-flex justify-content-between align-items-start mb-1">
             @if (Model.IsAnnouncement)
             {

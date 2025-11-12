@@ -1,18 +1,22 @@
 ﻿using Microsoft.AspNetCore.Http;
 using MunicipalServicesMvc.Models;
+using System.Text.Json;
 
 namespace MunicipalServicesMvc.Services
 {
-    /// <summary>Interest + recency + popularity + diversity with time decay.</summary>
+    /// <summary>Interest + recency + popularity + diversity with time decay.
+    /// Tracks searches and clicks in-session to build simple recommendation signals.</summary>
     public sealed class EventRecommender
     {
         private readonly ISession _session;
         private const string KEY = "EVT_INT_SCORES";
         private const string LAST = "EVT_LAST_VIEWED";
+        private const string SEARCHES = "EVT_SEARCHES";
 
         // In-session dictionaries (simple JSON via Session)
         private Dictionary<string, double> _interest = new(StringComparer.OrdinalIgnoreCase);
         private Queue<string> _lastViewed = new();
+        private Queue<string> _recentSearches = new();
 
         public EventRecommender(IHttpContextAccessor accessor)
         {
@@ -20,8 +24,51 @@ namespace MunicipalServicesMvc.Services
             Load();
         }
 
+        /// <summary>
+        /// Has the recommender observed any user signals yet?
+        /// Returns true if there's any meaningful data recorded (search/click/interest).
+        /// </summary>
+        public bool HasSignals()
+        {
+            // Consider a small epsilon to avoid floating point false positives.
+            if (_recentSearches.Count > 0) return true;
+            if (_lastViewed.Count > 0) return true;
+            if (_interest.Values.Any(v => Math.Abs(v) > 1e-6)) return true;
+            return false;
+        }
+
+        /// <summary>
+        /// Called when user performs a search (text query). We record the query token(s)
+        /// so we can boost categories that match recent searches.
+        /// </summary>
+        public void RecordSearch(string query)
+        {
+            if (string.IsNullOrWhiteSpace(query)) return;
+            // store raw search (you could tokenise / normalise later)
+            _recentSearches.Enqueue(query);
+            while (_recentSearches.Count > 10) _recentSearches.Dequeue();
+
+            // simple heuristic: if search contains a category name, bump it a little
+            foreach (var cat in Enum.GetNames(typeof(EventCategory)))
+            {
+                if (query.Contains(cat, StringComparison.OrdinalIgnoreCase))
+                    BumpCategory(cat, by: 0.5);
+            }
+
+            Save();
+        }
+
+        /// <summary>Called when user clicks an event detail; we record the category click strongly.</summary>
+        public void RecordClickCategory(string category)
+        {
+            if (string.IsNullOrWhiteSpace(category)) return;
+            BumpCategory(category, by: 2.0);
+        }
+
+        /// <summary>Increment interest score for a category.</summary>
         public void BumpCategory(string category, double by = 1)
         {
+            if (string.IsNullOrWhiteSpace(category)) return;
             if (!_interest.ContainsKey(category)) _interest[category] = 0;
             _interest[category] += by;
 
@@ -31,6 +78,7 @@ namespace MunicipalServicesMvc.Services
             Save();
         }
 
+        /// <summary>Apply small decay to interest scores over time (call occasionally).</summary>
         public void Decay()
         {
             foreach (var k in _interest.Keys.ToList())
@@ -38,6 +86,10 @@ namespace MunicipalServicesMvc.Services
             Save();
         }
 
+        /// <summary>
+        /// Rank candidate events using interest (from session), recency, popularity, diversity penalty.
+        /// Returns top N (take) ordered by Start date ascending (soonest first).
+        /// </summary>
         public IEnumerable<EventItem> Rank(IEnumerable<EventItem> candidates, DateTime nowUtc, int take = 6)
         {
             var picks = new List<EventItem>(take); // only local list for selection
@@ -85,16 +137,45 @@ namespace MunicipalServicesMvc.Services
 
         private void Load()
         {
-            if (_session.TryGetValue(KEY, out var data))
-                _interest = System.Text.Json.JsonSerializer.Deserialize<Dictionary<string, double>>(data)!;
-            if (_session.TryGetValue(LAST, out var ldata))
-                _lastViewed = System.Text.Json.JsonSerializer.Deserialize<Queue<string>>(ldata)!;
+            try
+            {
+                if (_session.TryGetValue(KEY, out var data))
+                {
+                    var dict = JsonSerializer.Deserialize<Dictionary<string, double>>(data);
+                    if (dict != null) _interest = new Dictionary<string, double>(dict, StringComparer.OrdinalIgnoreCase);
+                }
+                if (_session.TryGetValue(LAST, out var ldata))
+                {
+                    var q = JsonSerializer.Deserialize<Queue<string>>(ldata);
+                    if (q != null) _lastViewed = new Queue<string>(q);
+                }
+                if (_session.TryGetValue(SEARCHES, out var sdata))
+                {
+                    var s = JsonSerializer.Deserialize<Queue<string>>(sdata);
+                    if (s != null) _recentSearches = new Queue<string>(s);
+                }
+            }
+            catch
+            {
+                // ignore corrupt session state; start fresh
+                _interest = new(StringComparer.OrdinalIgnoreCase);
+                _lastViewed = new();
+                _recentSearches = new();
+            }
         }
 
         private void Save()
         {
-            _session.Set(KEY, System.Text.Json.JsonSerializer.SerializeToUtf8Bytes(_interest));
-            _session.Set(LAST, System.Text.Json.JsonSerializer.SerializeToUtf8Bytes(_lastViewed));
+            try
+            {
+                _session.Set(KEY, JsonSerializer.SerializeToUtf8Bytes(_interest));
+                _session.Set(LAST, JsonSerializer.SerializeToUtf8Bytes(_lastViewed));
+                _session.Set(SEARCHES, JsonSerializer.SerializeToUtf8Bytes(_recentSearches));
+            }
+            catch
+            {
+                // session storage may fail in some environments — ignore to keep app usable
+            }
         }
     }
 }

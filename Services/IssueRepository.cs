@@ -9,6 +9,7 @@ namespace MunicipalServicesMvc.Services
         private readonly ReportLinkedList _store = new();
         private readonly string _savePath;
         private readonly object _gate = new();
+        private readonly Dictionary<string, IssueReport> _byId = new(StringComparer.OrdinalIgnoreCase);
 
         public IssueRepository(string savePath)
         {
@@ -26,7 +27,11 @@ namespace MunicipalServicesMvc.Services
                 try
                 {
                     var r = JsonSerializer.Deserialize<IssueReport>(line);
-                    if (r != null) _store.AddFirst(r);
+                    if (r != null)
+                    {
+                        _store.AddFirst(r);
+                        _byId[r.Id] = r;
+                    };
                 }
                 catch { /* skip bad lines, keep going */ }
             }
@@ -37,6 +42,7 @@ namespace MunicipalServicesMvc.Services
             lock (_gate)
             {
                 _store.AddFirst(report);
+                _byId[report.Id] = report;
                 File.AppendAllText(_savePath, JsonSerializer.Serialize(report) + Environment.NewLine);
             }
         }
@@ -47,6 +53,13 @@ namespace MunicipalServicesMvc.Services
             lock (_gate)
             {
                 foreach (var r in _store.Forward()) yield return r;
+            }
+        }
+        public IssueReport? FindByIdFast(string id)
+        {
+            lock (_gate)
+            {
+                return _byId.TryGetValue(id, out var r) ? r : null;
             }
         }
 

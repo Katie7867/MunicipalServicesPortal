@@ -338,7 +338,7 @@ namespace MunicipalServicesMvc.Services
                 var e = new EventItem
                 {
                     Title = a.Title,
-                    Category = EventCategory.DisasterAlerts, // you can change to a dedicated Announcements category if you add one
+                    Category = EventCategory.DisasterAlerts, 
                     Summary = a.Summary,
                     StartsAt = a.Start,
                     EndsAt = a.Start.AddHours(2),

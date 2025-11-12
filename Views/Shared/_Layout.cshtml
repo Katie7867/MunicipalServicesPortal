@@ -20,8 +20,12 @@
             <div>
                 <a class="btn btn-outline-light me-2" asp-controller="Issues" asp-action="Create">Report Issue</a>
                 <a class="btn btn-warning" asp-controller="Issues" asp-action="Index">View Reports</a>
+                <a asp-controller="Home" asp-action="Index" class="btn btn-primary me-2">
+                    Home
+                </a>
             </div>
         </div>
+
     </header>
 
     <main class="container py-4">
@@ -74,3 +78,9 @@
     </div>
 </body>
 </html>
+
+<script>
+    document.querySelectorAll('[data-bs-toggle="tooltip"]').forEach(el => {
+      new bootstrap.Tooltip(el);
+    });
+</script>

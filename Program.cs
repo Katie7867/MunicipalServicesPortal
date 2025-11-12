@@ -19,6 +19,7 @@ namespace MunicipalServicesMvc
                 .AddControllersWithViews()
                 .AddSessionStateTempDataProvider();
 
+
             // Session settings
             builder.Services.AddSession(options =>
             {
@@ -44,6 +45,7 @@ namespace MunicipalServicesMvc
                 "MunicipalServicesMvc", "issues.ndjson");
             Directory.CreateDirectory(Path.GetDirectoryName(savePath)!);
             builder.Services.AddSingleton<IssueRepository>(_ => new IssueRepository(savePath));
+            builder.Services.AddSingleton<ServiceStatusManager>();
 
             var app = builder.Build();
 

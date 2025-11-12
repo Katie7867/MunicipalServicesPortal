@@ -1,7 +1,12 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using MunicipalServicesMvc.Models;
 using MunicipalServicesMvc.Services;
-using MunicipalServicesMvc.Extensions;
+using Microsoft.AspNetCore.Hosting;
+using Microsoft.Extensions.Logging;
+using Microsoft.AspNetCore.Http;
+using System;
+using System.IO;
+using System.Threading.Tasks;
 
 namespace MunicipalServicesMvc.Controllers
 {
@@ -29,7 +34,7 @@ namespace MunicipalServicesMvc.Controllers
         public IActionResult Details(string id)
         {
             if (string.IsNullOrWhiteSpace(id)) return NotFound();
-            var item = _repo.Find(id);
+            var item = _repo.FindByIdFast(id) ?? _repo.Find(id);
             if (item == null) return NotFound();
             return View(item);
         }
@@ -37,10 +42,32 @@ namespace MunicipalServicesMvc.Controllers
         [HttpGet]
         public IActionResult Create() => View(new IssueReport());
 
-     // [ValidateAntiForgeryToken]
         [HttpPost]
+        [ValidateAntiForgeryToken]
         public async Task<IActionResult> Create(IssueReport model, IFormFile? mediaFile)
         {
+            // Pre-validation: model binder will set model.Ward when posted as enum
+            // Combine ward into location if appropriate
+            if (model.Ward.HasValue && model.Ward != Ward.Unknown && model.Ward != Ward.Other)
+            {
+                var wardText = model.Ward.Value.ToString(); // e.g., "Ward1"
+                if (string.IsNullOrWhiteSpace(model.Location))
+                {
+                    model.Location = wardText;
+                }
+                else if (!model.Location.Contains(wardText, StringComparison.OrdinalIgnoreCase))
+                {
+                    model.Location = $"{wardText} - {model.Location}";
+                }
+            }
+
+            // Server-side validation: final location must be >= 3 chars OR ward explicitly set to a named ward
+            var normalized = ValidationHelpers.NormalizeLocation(model.Location);
+            if (string.IsNullOrWhiteSpace(normalized) && (!model.Ward.HasValue || model.Ward == Ward.Unknown || model.Ward == Ward.Other))
+            {
+                ModelState.AddModelError("Location", "Please select a ward or provide a valid location (at least 3 characters).");
+            }
+
             if (!ModelState.IsValid)
             {
                 TempData["Err"] = "Please fix validation errors.";
@@ -51,7 +78,7 @@ namespace MunicipalServicesMvc.Controllers
             {
                 if (mediaFile != null && mediaFile.Length > 0)
                 {
-                    if (!Models.ValidationHelpers.IsSafeFileName(mediaFile.FileName))
+                    if (!ValidationHelpers.IsSafeFileName(mediaFile.FileName))
                     {
                         ModelState.AddModelError(nameof(model.MediaPath), "Unsupported file type. Use .jpg, .png or .pdf");
                         return View(model);
@@ -60,23 +87,25 @@ namespace MunicipalServicesMvc.Controllers
                     var uploads = Path.Combine(_env.WebRootPath, "uploads");
                     Directory.CreateDirectory(uploads);
 
-                    // store with safe file name
-                    var safeName = $"{model.Id}{Path.GetExtension(mediaFile.FileName)}";
+                    var safeExt = Path.GetExtension(mediaFile.FileName);
+                    var safeName = $"{model.Id}{safeExt}";
                     var destPath = Path.Combine(uploads, safeName);
 
                     await using var fs = new FileStream(destPath, FileMode.Create);
                     await mediaFile.CopyToAsync(fs);
 
                     model.MediaPath = $"/uploads/{safeName}";
-                    TempData.AddOk("File uploaded.");
+                    TempData["Ok"] = "File uploaded.";
                 }
 
-                // Engagement hook: default status Received; show SLA note on Details page
+                // Normalise & store
+                model.Location = ValidationHelpers.NormalizeLocation(model.Location);
+                model.CreatedAt = DateTime.Now;
                 model.Status = "Received";
+
                 _repo.Add(model);
 
-
-                TempData["Ok"] = $"File uploaded.|Report saved.|Reference: {model.Id}";
+                TempData["Ok"] = $"Report saved. Reference: {model.Id}";
                 return RedirectToAction(nameof(Details), new { id = model.Id });
             }
             catch (Exception ex)
@@ -87,7 +116,6 @@ namespace MunicipalServicesMvc.Controllers
             }
         }
 
-        // Demo-only endpoint to simulate status progress (optional button on Details)
         [ValidateAntiForgeryToken]
         [HttpPost]
         public IActionResult Advance(string id)
@@ -96,9 +124,5 @@ namespace MunicipalServicesMvc.Controllers
             _repo.AdvanceStatus(id);
             return RedirectToAction(nameof(Details), new { id });
         }
-
-     
-
     }
 }
-    

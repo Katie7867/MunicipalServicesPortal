@@ -4,19 +4,32 @@
 }
 <h3 class="mb-3 section-title">Submit a New Issue</h3>
 
-<div id="loadingOverlay">
-    <div class="spinner-border" role="status" aria-hidden="true"></div>
-    <span class="ms-2">Uploading…</span>
-</div>
+<form asp-action="Create" asp-controller="Issues" method="post" enctype="multipart/form-data" class="row g-3" id="issueForm">
+    @Html.AntiForgeryToken()
 
-<form asp-action="Create" asp-antiforgery="false"
-      method="post" enctype="multipart/form-data" class="row g-3">
     <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
 
+    <!-- LOCATION & WARD -->
     <div class="col-12">
-        <label asp-for="Location" class="form-label"></label>
-        <input asp-for="Location" class="form-control" placeholder="e.g., 45 Smith Street, Ward 3" />
-        <span class="text-danger" asp-validation-for="Location"></span>
+        <label class="form-label">Location (type a street/address) & optional Ward</label>
+
+        <div class="row g-2">
+            <!-- Bind directly to the enum so the model binder sets Model.Ward -->
+            <div class="col-md-5">
+                <select id="wardSelect" asp-for="Ward" class="form-select" aria-label="Ward select"
+                        asp-items="Html.GetEnumSelectList<MunicipalServicesMvc.Models.Ward>()">
+                </select>
+                <div class="form-text">
+                    Selecting a ward is optional but helps grouping/clustering in the dashboard.
+                </div>
+            </div>
+
+            <div class="col-md-7">
+                <input id="locationInput" asp-for="Location" class="form-control"
+                       placeholder="Type full street/address (e.g., 12 Smith St, Springfield)" />
+                <span class="text-danger" asp-validation-for="Location"></span>
+            </div>
+        </div>
     </div>
 
     <div class="col-md-6">
@@ -47,8 +60,7 @@
     </div>
 
     <div class="col-12 d-flex gap-2">
-        <button type="submit" class="btn btn-success">Submit</button>
-        <a asp-controller="Home" asp-action="Index" class="btn btn-outline-secondary">Cancel</a>
+        <button type="submit" class="btn btn-success" id="submitBtn">Submit</button>
         <a asp-controller="Home" asp-action="Index" class="btn btn-outline-secondary">Back to Menu</a>
     </div>
 </form>
@@ -56,19 +68,39 @@
 @section Scripts {
     <partial name="_ValidationScriptsPartial" />
     <script>
-        const form = document.querySelector('form');
-        const overlay = document.getElementById('loadingOverlay');
+        (function () {
+            const wardSelect = document.getElementById('wardSelect');
+            const locationInput = document.getElementById('locationInput');
+            const form = document.getElementById('issueForm');
+            const submitBtn = document.getElementById('submitBtn');
 
-        if (overlay && form) {
-          form.addEventListener('submit', function () {
-            overlay.classList.add('show');
+            // Important: NO auto-fill of address when a ward is selected.
+            // Only encourage typing an address if ward is "Other" or empty.
+            wardSelect?.addEventListener('change', function () {
+                const v = (wardSelect.value || '').trim();
+                if (!v || v.toLowerCase() === 'other' || v.toLowerCase() === 'unknown') {
+                    // just focus the address box to guide the user to type
+                    locationInput?.focus();
+                }
+            });
 
-            const submitBtn = form.querySelector('button[type="submit"]');
-            if (submitBtn) {
-              submitBtn.disabled = true;
-              submitBtn.textContent = 'Submitting…';
-            }
-          });
-        }
+            // Require: either a ward OR an address (>=3 chars)
+            form?.addEventListener('submit', function (e) {
+                const ward = (wardSelect?.value || '').trim();
+                const loc = (locationInput?.value || '').trim();
+
+                if (!ward && (!loc || loc.length < 3)) {
+                    e.preventDefault();
+                    alert('Please select a ward or enter a valid address (at least 3 characters).');
+                    locationInput?.focus();
+                    return false;
+                }
+
+                if (submitBtn) {
+                    submitBtn.disabled = true;
+                    submitBtn.textContent = 'Submitting…';
+                }
+            });
+        })();
     </script>
 }

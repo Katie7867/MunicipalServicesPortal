@@ -22,16 +22,40 @@
             </div>
         </div>
     </div>
-
     <div class="col-md-6">
         <div class="card h-100 shadow-sm border-0">
             <div class="card-body">
-                <h5 class="card-title">🎪 Local Events &amp; Announcements</h5>
+                <h5 class="card-title">🎪 Local Events</h5>
                 <p class="card-text text-muted">Find upcoming maintenance, markets, safety briefings and community sessions.</p>
-                <a asp-controller="Events" asp-action="Index" class="btn btn-primary">Browse</a>
-                <!-- Demo publish/submit button uses the gold “btn-demo” style -->
+                <a asp-controller="Events" asp-action="Index" class="btn btn-primary">Browse Events</a>
                 <a asp-controller="Events" asp-action="Submit" class="btn btn-demo ms-2">Submit (Demo)</a>
-                <div class="suggest-note mt-2">Announcements are shown with a gold badge and left accent.</div>
+               
+            </div>
+        </div>
+    </div>
+
+    <!-- ANNOUNCEMENTS TILE -->
+    <div class="col-md-6">
+        <div class="card h-100 shadow-sm border-0">
+            <div class="card-body">
+                <h5 class="card-title">📢 Announcements</h5>
+                <p class="card-text text-muted">View official municipal announcements & service notices.</p>
+                <a asp-controller="Events" asp-action="Announcements" class="btn btn-outline-primary">Open</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6">
+        <div class="card h-100 shadow-sm border-0 ">
+            <div class="card-body">
+                <h5 class="card-title">📬 Service Request Status</h5>
+                <p class="card-text text-muted">
+                    Track the progress of your reported issues from submission to resolution.
+                </p>
+                <a asp-controller="Status" asp-action="Index" class="btn btn-primary">
+                     Status Dashboard
+                </a>
+
             </div>
         </div>
     </div>
@@ -48,16 +72,6 @@
 
 </div>
 
-<br />
 
-<div class="col-md-6">
-    <div class="card h-100 shadow-sm border-0 opacity-75">
-        <div class="card-body">
-            <h5 class="card-title">📬 Service Request Status</h5>
-            <p class="card-text text-muted">
-                Track the progress of your reported issues from submission to resolution (coming soon).
-            </p>
-            <button class="btn btn-secondary" disabled>Coming Soon</button>
-        </div>
-    </div>
-</div>
+
+

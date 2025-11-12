@@ -1,15 +1,34 @@
-﻿using System.ComponentModel.DataAnnotations;
+﻿using System;
+using System.ComponentModel.DataAnnotations;
 
 namespace MunicipalServicesMvc.Models
 {
-    public  sealed class IssueReport
+    public enum Ward
     {
+        Unknown = 0,
+        Ward1,
+        Ward2,
+        Ward3,
+        Ward4,
+        Ward5,
+        Ward6,
+        Ward7,
+        Ward8,
+        Ward9,
+        Ward10,
+        Other
+    }
 
+    public sealed class IssueReport
+    {
         [Required]
         public string Id { get; init; } = Guid.NewGuid().ToString();
 
         [Required, StringLength(200, MinimumLength = 3)]
         public string Location { get; set; } = string.Empty;
+
+        //  Keeps Location string for display/storage.
+        public Ward? Ward { get; set; }
 
         [Required]
         public IssueCategory Category { get; set; }
@@ -21,7 +40,7 @@ namespace MunicipalServicesMvc.Models
         public string? MediaPath { get; set; }
 
         [DataType(DataType.DateTime)]
-        public DateTime CreatedAt { get; init; } = DateTime.Now;
+        public DateTime CreatedAt { get; set; } = DateTime.Now;
 
         // Simple lifecycle for the SLA/status demo
         [Required]

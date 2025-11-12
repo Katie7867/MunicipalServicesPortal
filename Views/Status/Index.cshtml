@@ -1,0 +1,153 @@
+﻿@using MunicipalServicesMvc.Models
+@{
+    Layout = "_Layout";
+
+    var topUrgent = (IEnumerable<IssueReport>)ViewData["TopUrgent"];
+    var timeline = (SortedDictionary<DateOnly, List<IssueReport>>)ViewData["Timeline"];
+    var graph = (Dictionary<string, HashSet<string>>)ViewData["Graph"];
+    var idMap = (Dictionary<string, IssueReport>)ViewData["IdMap"];
+    var neighbourCounts = (Dictionary<string, int>)ViewData["NeighbourCounts"];
+    var selectedClusterIds = (List<string>)ViewData["ClusterIds"] ?? new List<string>();
+}
+
+@functions {
+    // Map statuses to Bootstrap badge styles (matches your earlier colors)
+    string StatusBadge(string? s)
+    {
+        var k = s?.Trim().ToLowerInvariant() ?? "";
+        return k switch
+        {
+            "received" => "badge rounded-pill bg-secondary-subtle text-secondary",
+            "assigned" => "badge rounded-pill bg-primary-subtle text-primary",
+            "inprogress" => "badge rounded-pill bg-warning-subtle text-warning",
+            "resolved" => "badge rounded-pill bg-success-subtle text-success",
+            _ => "badge rounded-pill bg-light text-muted"
+        };
+    }
+}
+
+<h2 class="mb-4">Service Request Status Dashboard</h2>
+
+<div class="row g-4">
+    <!-- LEFT: Priority queue -->
+    <div class="col-lg-6">
+        <div class="card shadow-sm">
+            <div class="card-header fw-semibold">
+                Top Urgent (Priority Queue)
+            </div>
+            <div class="list-group list-group-flush">
+                @{
+                    var idx = 1;
+                    foreach (var r in topUrgent)
+                    {
+                        <div class="list-group-item d-flex align-items-start justify-content-between">
+                            <div class="me-3">
+                                <div class="small text-muted">@idx.</div>
+                            </div>
+
+                            <div class="flex-grow-1">
+                                <div class="fw-semibold">@((string.IsNullOrWhiteSpace(r.Location) ? "(no address)" : r.Location))</div>
+                                <div class="text-muted small">@r.Description</div>
+                                <div class="d-flex gap-2 align-items-center mt-1">
+                                    <span class="@StatusBadge(r.Status)">@r.Status</span>
+                                    <span class="small text-muted">Created @r.CreatedAt.ToString("dd MMM HH:mm")</span>
+                                </div>
+                            </div>
+
+                            <div class="ms-3">
+                                <a asp-controller="Issues" asp-action="Details" asp-route-id="@r.Id" class="btn btn-outline-primary btn-sm">Open</a>
+                            </div>
+                        </div>
+                        idx++;
+                    }
+                }
+            </div>
+        </div>
+    </div>
+
+    <!-- RIGHT: Timeline -->
+    <div class="col-lg-6">
+        <div class="card shadow-sm">
+            <div class="card-header fw-semibold">
+                Timeline (by Created Date)
+            </div>
+            <div class="list-group list-group-flush">
+                @foreach (var kv in timeline.Reverse())  // newest first
+                {
+                    var date = kv.Key;
+                    var items = kv.Value.OrderBy(i => i.Status).ThenBy(i => i.CreatedAt).ToList();
+                    <div class="list-group-item">
+                        <div class="fw-semibold">@date.ToString("yyyy-MM-dd") <span class="text-muted small">(@items.Count issues)</span></div>
+                        <ul class="mt-2 mb-0 list-unstyled">
+                            @foreach (var r in items)
+                            {
+                                <li class="d-flex justify-content-between align-items-center py-1">
+                                    <div class="me-3">
+                                        <span>@(string.IsNullOrWhiteSpace(r.Location) ? "(no address)" : r.Location)</span>
+                                        <span class="ms-2 @StatusBadge(r.Status)">@r.Status</span>
+                                    </div>
+                                    <a asp-controller="Issues" asp-action="Details" asp-route-id="@r.Id" class="small">Open</a>
+                                </li>
+                            }
+                        </ul>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- CLUSTERS -->
+<div class="card shadow-sm mt-4">
+    <div class="card-header fw-semibold">
+        Clusters by Location (Ward graph)
+    </div>
+    <div class="card-body">
+        <p class="text-muted mb-3">
+            Click any issue to see its cluster (related issues sharing location tokens).
+        </p>
+
+        <div class="row g-3">
+            @foreach (var kvp in graph)
+            {
+                var id = kvp.Key;
+                var title = idMap.TryGetValue(id, out var r) ? (string.IsNullOrWhiteSpace(r.Location) ? "(no address)" : r.Location) : id;
+                var count = neighbourCounts.TryGetValue(id, out var c) ? c : 0;
+                var isSelected = selectedClusterIds.Contains(id);
+                var cardCls = isSelected ? "cluster-card cluster-selected" : "cluster-card";
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="@cardCls p-3 d-flex align-items-center justify-content-between">
+                        <div class="me-2">
+                            <div class="fw-semibold">@title</div>
+                            <span class="badge rounded-pill bg-primary-subtle text-primary">@count related</span>
+                        </div>
+                        <div class="d-flex gap-2">
+                            <a asp-controller="Status" asp-action="Index" asp-route-clusterSeedId="@id"
+                               class="btn btn-outline-primary btn-sm"
+                               data-bs-toggle="tooltip"
+                               title="Highlights this issue and others that share location tokens (same ward/street terms).">
+                                View Cluster
+                            </a>
+                            <a asp-controller="Issues" asp-action="Details" asp-route-id="@id"
+                               class="btn btn-outline-secondary btn-sm"
+                               data-bs-toggle="tooltip"
+                               title="Open this issue’s details">
+                                Open
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        // enable Bootstrap tooltips
+        document.querySelectorAll('[data-bs-toggle="tooltip"]').forEach(function (el) {
+            new bootstrap.Tooltip(el);
+        });
+    </script>
+}

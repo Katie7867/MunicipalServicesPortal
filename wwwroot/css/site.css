@@ -382,3 +382,16 @@ body {
         display: none;
     }
 }
+/* announcement accent */
+.announcement-card {
+    border-left: 4px solid #F6C85F; /* gold accent */
+    background: rgba(246,200,95,0.04);
+}
+
+.badge-announcement {
+    background: linear-gradient(90deg,#f6c85f,#e69a00);
+    color: #111;
+    font-weight: 600;
+    border-radius: 0.35rem;
+    padding: 0.25rem 0.5rem;
+}
