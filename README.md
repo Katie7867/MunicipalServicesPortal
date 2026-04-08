@@ -2,12 +2,10 @@
   <img src="https://cdn.careers24.com/_resx/imageresource/59E02E60944DB5CB5F1D40C8F0BFAC0E94CE09A1-314753-1024-300-0" width="220" alt="EThekwini Logo"/>
 </p>
 
-# 🌍 Municipal Services Portal — ASP.NET MVC (PROG7312)
+# 🌍 Municipal Services Portal — ASP.NET MVC 
 
-**Author:** Khatija Moosa Amod (ST10258766)  
-**Institution:** IIE Varsity College — Durban North  
-**Module:** Programming 3B (PROG7312)  
-**Project:** Full Functioning Municipal Services Application (POE Part 3)  
+**Author:** Khatija Moosa Amod 
+**Project:** Full Functioning Municipal Services Application   
 **Framework:** ASP.NET MVC (C# / .NET 8)  
 
 ---
@@ -140,8 +138,7 @@ When launched, demo data for issues, events, and announcements will automaticall
 
 ## 🔗 Repository Links
 
-- **Part 1:** [prog7312-poe-part-1-ST10258766](https://github.com/VCDN-2025/prog7312-poe-part-1-ST10258766.git)  
-- **Part 2 & 3:** [prog7312-poe-part-2-ST10258766](https://github.com/VCDN-2025/prog7312-poe-part-2-ST10258766.git)
+- **Github:** https://github.com/Katie7867/MunicipalServicesPortal.git
 
 ---
 
